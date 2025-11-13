@@ -7,10 +7,12 @@ import (
 
 	"github.com/joho/godotenv"
 	"google.golang.org/adk/agent/llmagent"
+	"google.golang.org/adk/artifact"
 	"google.golang.org/adk/cmd/launcher/adk"
 	"google.golang.org/adk/cmd/launcher/full"
 	"google.golang.org/adk/model/gemini"
 	"google.golang.org/adk/server/restapi/services"
+	"google.golang.org/adk/session"
 	"google.golang.org/adk/tool"
 	"google.golang.org/adk/tool/geminitool"
 	"google.golang.org/genai"
@@ -45,7 +47,9 @@ func main() {
 	}
 
 	config := &adk.Config{
-		AgentLoader: services.NewSingleAgentLoader(agent),
+		AgentLoader:     services.NewSingleAgentLoader(agent),
+		SessionService:  session.InMemoryService(),
+		ArtifactService: artifact.InMemoryService(),
 	}
 
 	l := full.NewLauncher()
